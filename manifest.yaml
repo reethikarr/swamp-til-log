@@ -1,0 +1,16 @@
+manifestVersion: 1
+name: "@reethikarr/til-log"
+version: "2026.12.29.1"
+description: "Save one-line today-I-learned notes and turn the last 7 days into a draft blog post. Local only, no network. Methods: add, weekly."
+license: MIT
+repository: https://github.com/reethikarr/swamp-til-log
+visibility: public
+models:
+  - til_log.ts
+labels:
+  - blogging
+  - notes
+  - learning
+additionalFiles:
+  - extensions/docs/til-log/README.md
+  - extensions/docs/LICENSE
