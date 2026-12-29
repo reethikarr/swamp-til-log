@@ -14,6 +14,7 @@ export interface Entry {
   createdAt: string;
 }
 
+/** Milliseconds in one day. */
 const DAY_MS = 86_400_000;
 
 /** Validate and normalize a single TIL line. */
@@ -72,6 +73,7 @@ export function weeklyPost(
   return { count: recent.length, markdown: [...head, ...body].join("\n") };
 }
 
+/** The subset of the swamp method context these methods use. */
 type Context = {
   readModelData: (
     behavior: string,
@@ -84,10 +86,12 @@ type Context = {
   ) => Promise<unknown>;
 };
 
+/** The `@reethikarr/til-log` model: `entry` and `post` resources plus `add` and `weekly` methods. */
 export const model = {
   type: "@reethikarr/til-log",
   version: "2026.12.29.1",
   globalArguments: z.object({}),
+  /** Stored data shapes: `entry` (one TIL line) and `post` (generated draft). */
   resources: {
     entry: {
       description: "One today-I-learned line",
@@ -110,7 +114,9 @@ export const model = {
       garbageCollection: 10,
     },
   },
+  /** Methods exposed to swamp: `add` and `weekly`. */
   methods: {
+    /** Log one TIL line with an optional tag. */
     add: {
       description: "Log one TIL line, with an optional tag",
       arguments: z.object({
@@ -131,6 +137,7 @@ export const model = {
         return { dataHandles: [handle] };
       },
     },
+    /** Build the 7-day markdown draft post from stored entries. */
     weekly: {
       description:
         "Group the last 7 days of TILs into a markdown draft blog post",
